@@ -16,6 +16,8 @@ debugfs -R "dump /bin/toybox bionic/bin/toybox" sfs/system.img
 
 # 3. initramfs con bionic
 rm -rf rootfs64 && cp -a rootfs rootfs64
+cp fastfetch.jsonc rootfs64/etc/fastfetch.jsonc
+cp -r anim rootfs64/anim
 cp os-release rootfs64/etc/os-release; mkdir -p rootfs64/usr/lib; cp os-release rootfs64/usr/lib/os-release
 mkdir -p rootfs64/data/data/com.termux/files; cp -a termux-files/usr rootfs64/data/data/com.termux/files/; cp termux-files/tenv rootfs64/etc/tenv
 cp busybox-x86/busybox rootfs64/bin/busybox; chmod 4755 rootfs64/bin/busybox

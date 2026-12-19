@@ -38,6 +38,7 @@ hostname localhost
 echo localhost > /etc/hostname
 mount -t sysfs none /sys
 mount -t devtmpfs none /dev
+if [ -c /dev/fb0 ] && [ -d /anim ]; then for n in 1 2; do for f in /anim/*.raw; do cat $f > /dev/fb0; sleep 0.08; done; done; fi
 echo "Detecting OpenDroid-x86_64..."; sleep 1; echo "Mounting /data..."
 mkdir -p /dev/pts; mount -t devpts devpts /dev/pts
 mount -t ext4 /dev/vda /data
