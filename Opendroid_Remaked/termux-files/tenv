@@ -1,0 +1,5 @@
+export PREFIX=/data/data/com.termux/files/usr
+export PATH=/bin:/sbin:/usr/bin:$PREFIX/bin
+export LD_LIBRARY_PATH=$PREFIX/lib
+export HOME=/home/Guesty TMPDIR=/tmp
+alias fastfetch='fastfetch --structure Title:Separator:OS:Kernel:Uptime:Packages:Shell:Terminal:CPU:Memory:Disk'
