@@ -38,7 +38,7 @@ hostname localhost
 echo localhost > /etc/hostname
 mount -t sysfs none /sys
 mount -t devtmpfs none /dev
-if [ -c /dev/fb0 ] && [ -d /anim ]; then for n in 1 2; do for f in /anim/*.raw; do cat $f > /dev/fb0; sleep 0.08; done; done; fi
+/bin/sh /bin/bootstart.sh
 echo "Detecting OpenDroid-x86_64..."; sleep 1; echo "Mounting /data..."
 mkdir -p /dev/pts; mount -t devpts devpts /dev/pts
 mount -t ext4 /dev/vda /data
@@ -47,7 +47,8 @@ chown -R 1000:1000 /data/data/com.termux/cache
 mkdir -p /dev/binderfs && mount -t binder binder /dev/binderfs
 ip link set lo up; ip link set eth0 up; udhcpc -i eth0 -q -n -s /usr/share/udhcpc/default.script
 mkdir -p /system/etc; echo "172.67.200.228 packages-cf.termux.dev" > /system/etc/hosts
-echo "Bienvenido a nuestro Android (kernel $(uname -r))"
+/bin/sh /bin/bootstop.sh
+echo "Bienvenido a OpenDroid - Rusty Manage (kernel $(uname -r))"
 chown 1000:1000 /home/Guesty
 chown -R 1000:1000 /home/Guesty /data/data/com.termux/files
 export ENV=/etc/tenv

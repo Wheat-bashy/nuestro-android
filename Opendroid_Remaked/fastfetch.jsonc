@@ -1,14 +1,7 @@
 {
   "modules": [
-    "title",
-    "separator",
-    { "type": "os", "format": "OpenDroid 1.0 x86_64" },
-    "kernel",
-    "uptime",
-    "packages",
-    "shell",
-    "terminal",
-    "cpu",
-    "memory"
+    "title", "separator",
+    { "type": "os", "format": "OpenDroid 1.0 (Rusty Manage) x86_64" },
+    "kernel", "uptime", "packages", "shell", "terminal", "cpu", "memory"
   ]
 }
